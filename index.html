@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Defender - Space Shooter Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>🌟 Abhinab Fighter 🌟</h1>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-label">Score:</span>
+                    <span id="score" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Lives:</span>
+                    <span id="lives" class="stat-value">3</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Level:</span>
+                    <span id="level" class="stat-value">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">High Score:</span>
+                    <span id="high-score" class="stat-value">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-wrapper">
+            <canvas id="gameCanvas"></canvas>
+            
+            <!-- Start Screen -->
+            <div id="startScreen" class="screen overlay-screen">
+                <div class="screen-content">
+                    <h2>Cosmic Defender</h2>
+                    <p class="game-description">
+                        Defend your spaceship from incoming asteroids!<br>
+                        Survive as long as you can and achieve the highest score.
+                    </p>
+                    <div class="controls-info">
+                        <h3>Controls</h3>
+                        <p><strong>Desktop:</strong> Arrow Keys or WASD to move, Space to shoot</p>
+                        <p><strong>Mobile:</strong> Touch and drag to move, Tap to shoot</p>
+                    </div>
+                    <div class="difficulty-select">
+                        <label for="difficulty">Difficulty:</label>
+                        <select id="difficulty">
+                            <option value="easy">Easy</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                    <button id="startBtn" class="game-btn primary-btn">Start Game</button>
+                </div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="gameOverScreen" class="screen overlay-screen hidden">
+                <div class="screen-content">
+                    <h2>Game Over!</h2>
+                    <p class="final-score">Final Score: <span id="finalScore">0</span></p>
+                    <p class="final-level">Level Reached: <span id="finalLevel">1</span></p>
+                    <div id="newHighScore" class="new-high-score hidden">🏆 New High Score! 🏆</div>
+                    <button id="restartBtn" class="game-btn primary-btn">Play Again</button>
+                    <button id="menuBtn" class="game-btn secondary-btn">Main Menu</button>
+                </div>
+            </div>
+
+            <!-- Pause Screen -->
+            <div id="pauseScreen" class="screen overlay-screen hidden">
+                <div class="screen-content">
+                    <h2>Paused</h2>
+                    <button id="resumeBtn" class="game-btn primary-btn">Resume</button>
+                    <button id="pauseMenuBtn" class="game-btn secondary-btn">Main Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div class="mobile-controls">
+            <div class="shoot-button" id="shootBtn">
+                <span>🔫</span>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <p>Press <kbd>P</kbd> to pause | <kbd>Space</kbd> to shoot</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
